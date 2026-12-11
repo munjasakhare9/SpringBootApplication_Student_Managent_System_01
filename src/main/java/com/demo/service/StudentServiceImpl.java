@@ -1,6 +1,7 @@
 package com.demo.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,14 +22,22 @@ public class StudentServiceImpl implements StudentService {
 	}
 
 	@Override
+	public Optional<Student> findById(Integer id) {
+		return sd.findById(id);
+	}
+	
+	@Override
 	public Student save(Student s) {
+		return sd.save(s);
+	}
+	
+	public Student update(Student s) {
 		return sd.save(s);
 	}
 
 	@Override
-	public Student findByName(String id) {
-		// TODO Auto-generated method stub
-		return null;
+	public void deleteById(Integer id) {
+		sd.deleteById(id);
 	}
 
 }
